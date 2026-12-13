@@ -135,6 +135,10 @@ footer.site{background:var(--tx);color:#d9cfbf;padding:46px 0 calc(40px + env(sa
 footer.site .cols{display:flex;flex-wrap:wrap;gap:24px 60px;justify-content:space-between}
 footer.site h3{font-size:1.2rem;margin-bottom:.6rem;color:#fff}
 footer.site a{color:#fff}
+.socials{display:flex;gap:.8rem;margin-top:.4rem}
+.socials a{width:46px;height:46px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.25);transition:transform .2s}
+.socials a:hover{transform:translateY(-3px) scale(1.05)}
+.socials svg{width:28px;height:28px;display:block}
 footer.site small{display:block;margin-top:2rem;font-size:.85rem;max-width:72ch;color:#a99d8a}
 #lock{margin:1.6rem auto 0;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.05);cursor:pointer;opacity:.6;display:grid;place-items:center;color:#d9cfbf}
 #lock:hover{opacity:1}
@@ -296,7 +300,6 @@ html{scroll-behavior:auto}
 <h2 class="reveal">Entdecke unsere digitale Welt!</h2>
 <p class="lead reveal" style="--d:.1s">QR-Codes auf jedem Tisch führen dich zu allen wichtigen Infos.</p>
 </div>
-<div class="phone reveal s3d" data-s="-1" style="--d:.15s" aria-hidden="true"><div class="screen"><img class="logoimg" src="logo.jpg" alt=""><div class="qr" id="qr"></div><a href="#speisekarte">Speisekarte</a><a href="#events">Events und Sport</a><a href="#galerie">Galerie</a></div></div>
 </div>
 </section>
 
@@ -309,7 +312,7 @@ html{scroll-behavior:auto}
 <svg viewBox="0 0 36 36" role="img" aria-label="Facebook"><circle cx="18" cy="18" r="18" fill="#1877f2"/><path d="M20.2 29V19.4h3.2l.5-3.7h-3.7v-2.4c0-1.1.3-1.8 1.9-1.8H24V8.2c-.3 0-1.500-.1-2.800-.1-2.800 0-4.700 1.700-4.700 4.800v2.800h-3.200v3.700h3.200V29z" fill="#fff"/></svg>
 <div class="big">94 %</div>
 <p>empfehlen uns auf Facebook, basierend auf 221 Bewertungen.</p>
-<a class="btn btn-l" href="https://www.facebook.com/share/1WjFLFvAEF/?mibextid=wwXIfr" target="_blank" rel="noopener">The Society Shisha Lounge auf Facebook</a>
+<a class="btn btn-l" href="https://www.facebook.com/share/1ErBsj6pCL/?mibextid=wwXIfr" target="_blank" rel="noopener">The Society Shisha Lounge auf Facebook</a>
 </article>
 </div>
 <div class="rlist p3" id="rlist"></div>
@@ -345,6 +348,7 @@ html{scroll-behavior:auto}
 <div class="wrap">
 <div class="cols">
 <div><h3>The Society Lounge</h3><p>Burgeffstraße 11<br>65239 Hochheim am Main<br><a href="tel:+4917687477397">0176 87477397</a></p></div>
+<div><h3>Folge uns auf</h3><div class="socials"><a href="https://www.instagram.com/societyloungehochheim" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" role="img" aria-label="Instagram"><defs><linearGradient id="igg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".35" stop-color="#fa7e1e"/><stop offset=".65" stop-color="#d62976"/><stop offset=".85" stop-color="#962fbf"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="url(#igg)"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="17.4" cy="6.6" r="1.3" fill="#fff"/></svg></a><a href="https://www.facebook.com/share/1ErBsj6pCL/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 36 36" role="img" aria-label="Facebook"><circle cx="18" cy="18" r="18" fill="#1877f2"/><path d="M20.2 29V19.4h3.2l.5-3.7h-3.7v-2.4c0-1.1.3-1.8 1.9-1.8H24V8.2c-.3 0-1.5-.1-2.8-.1-2.8 0-4.7 1.7-4.7 4.8v2.8h-3.2v3.7h3.2V29z" fill="#fff"/></svg></a><a href="https://share.google/vh1c2DsG13gkq5SqQ" target="_blank" rel="noopener" aria-label="Google"><svg viewBox="0 0 48 48" role="img" aria-label="Google"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg></a></div></div>
 <div><h3>Impressum</h3><p>[Name des Inhabers]<br>[Straße und Hausnummer, PLZ Ort]<br>[E-Mail-Adresse]</p></div>
 </div>
 <small>Zutritt und Shisha-Genuss nur für Gäste ab 18 Jahren. Datenschutz: Diese Seite setzt keine Cookies. Beim Laden der eingebetteten Karte wird eine Verbindung zu Google Maps aufgebaut, dabei kann Google Daten wie die IP-Adresse erhalten.<br>© 2026 The Society Lounge</small>
@@ -374,7 +378,7 @@ document.documentElement.classList.add('js');
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const PIN='3636',GLINK='https://share.google/pp04bAdjeT7VchEG0';
+const PIN='3636',GLINK='https://share.google/vh1c2DsG13gkq5SqQ';
 const G='<svg viewBox="0 0 48 48" role="img" aria-label="Google"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
 
 /* ---------- Inhalte ---------- */
@@ -526,8 +530,6 @@ $$('#hoursTable tr').forEach(tr=>tr.classList.toggle('today',+tr.dataset.day===a
 tick();setInterval(tick,20000);
 
 /* Ticker */
-/* QR-Optik */
-$('#qr').innerHTML=(()=>{let h='';for(let y=0;y<9;y++)for(let x=0;x<9;x++){const f=(x<3&&y<3)||(x>5&&y<3)||(x<3&&y>5);const on=f?!(x%3===1&&y%3===1&&false):((x*7+y*13+x*y)%3===0);h+=`<i class="${on?'':'o'}"></i>`}return h})();
 
 /* Scroll-Einblenden */
 const io2='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io2.unobserve(e.target)}}),{threshold:.1,rootMargin:'0px 0px -40px 0px'}):null;
