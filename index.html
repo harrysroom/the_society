@@ -79,6 +79,12 @@ nav a:hover{color:var(--tx)}
 .ph3 svg{width:46%;height:auto}
 .cap{position:relative;color:var(--mu);margin-top:.4rem}
 .nav2{position:relative;display:flex;justify-content:center;gap:.7rem;margin-top:1rem}
+.ggrid{position:relative;display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:.7rem;margin:1.4rem auto 0;max-width:1000px;text-align:left}
+.ggrid:empty{display:none}
+.ggrid button{position:relative;border:0;padding:0;border-radius:16px;overflow:hidden;aspect-ratio:4/5;background:#fff;box-shadow:var(--s1);cursor:pointer}
+.ggrid img,.ggrid video{width:100%;height:100%;object-fit:cover;display:block}
+.ggrid .play{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:1.6rem;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+@media(max-width:620px){.ggrid{grid-template-columns:repeat(3,1fr);gap:.5rem}}
 
 .tabs{display:flex;gap:.6rem;overflow-x:auto;margin:1.8rem 0 1.4rem;padding:.2rem .2rem .6rem;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
@@ -265,6 +271,7 @@ html{scroll-behavior:auto}
 <button class="btn btn-l icon-btn" id="gprev" aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
 <button class="btn btn-l icon-btn" id="gnext" aria-label="Weiter"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
 </div>
+<div class="ggrid" id="ggrid"></div>
 </div>
 </div>
 </section>
@@ -471,7 +478,9 @@ gview=list;
 const els=list.map(it=>{const b=document.createElement('button');b.className='gi';b.setAttribute('aria-label',it.type==='ph'?'Platzhalter':it.type==='video'?'Video öffnen':'Foto öffnen');
 b.innerHTML=it.type==='ph'?`<div class="ph3"><svg viewBox="0 0 120 120"><use href="#${it.sym}"/></svg><span>Foto folgt</span></div>`:it.type==='video'?`<video src="${esc(mu(it))}#t=0.1" muted playsinline preload="metadata"></video><i class="play"></i>`:`<img src="${esc(mu(it))}" alt="" draggable="false">`;return b});
 gring=makeRing(sc,els,i=>{$('#gcap').textContent=C.gallery.length?`${(gview[i].k%C.gallery.length)+1} / ${C.gallery.length}`:'Hier erscheinen bald Fotos und Videos der Lounge.'},i=>{if(gview[i].type!=='ph')openLb(gview[i])});
-$('#gprev').onclick=()=>gring.go(-1);$('#gnext').onclick=()=>gring.go(1)}
+$('#gprev').onclick=()=>gring.go(-1);$('#gnext').onclick=()=>gring.go(1);
+const gg=$('#ggrid');gg.innerHTML=C.gallery.map((g,i)=>`<button data-gi="${i}" aria-label="${g.type==='video'?'Video':'Foto'} ${i+1} öffnen">${g.type==='video'?`<video src="${esc(mu(g))}#t=0.1" muted playsinline preload="metadata"></video><span class="play">▶</span>`:`<img src="${esc(mu(g))}" alt="" loading="lazy">`}</button>`).join('');
+gg.querySelectorAll('[data-gi]').forEach(b=>b.onclick=()=>openLb(C.gallery[+b.dataset.gi]))}
 function renderAll(){renderLogo();renderMenu();renderReviews();renderGallery()}
 
 /* Lightbox */
