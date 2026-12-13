@@ -306,15 +306,6 @@ html{scroll-behavior:auto}
 <section id="stimmen">
 <div class="wrap">
 <h2 class="reveal">Das sagen unsere Gäste</h2>
-<div class="rev">
-<article class="rcard glass tilt reveal" id="gcard"></article>
-<article class="rcard glass tilt reveal" style="--d:.1s">
-<svg viewBox="0 0 36 36" role="img" aria-label="Facebook"><circle cx="18" cy="18" r="18" fill="#1877f2"/><path d="M20.2 29V19.4h3.2l.5-3.7h-3.7v-2.4c0-1.1.3-1.8 1.9-1.8H24V8.2c-.3 0-1.500-.1-2.800-.1-2.800 0-4.700 1.700-4.700 4.800v2.800h-3.200v3.700h3.200V29z" fill="#fff"/></svg>
-<div class="big">94 %</div>
-<p>empfehlen uns auf Facebook, basierend auf 221 Bewertungen.</p>
-<a class="btn btn-l" href="https://www.facebook.com/share/1ErBsj6pCL/?mibextid=wwXIfr" target="_blank" rel="noopener">The Society Shisha Lounge auf Facebook</a>
-</article>
-</div>
 <div class="rlist p3" id="rlist"></div>
 </div>
 </section>
@@ -460,8 +451,6 @@ $('#tabs').innerHTML=cats.map(c=>`<button class="tab${c===curCat?' on':''}" role
 $('#mgrid').innerHTML=C.menu.filter(m=>(m.cat||'Weitere')===curCat).map(m=>`<article class="mi glass tilt in"><div class="mimg">${m.img?`<img src="${esc(m.img)}" alt="${esc(m.name)}" loading="lazy">`:`<svg viewBox="0 0 120 120"><use href="#${symFor(m.cat)}"/></svg>`}</div>${m.price?`<b class="pr">${esc(m.price)}</b>`:''}<div class="mtx"><h3>${esc(m.name)}</h3>${m.desc?`<p>${esc(m.desc)}</p>`:''}</div></article>`).join('')||'<p class="note">Noch keine Einträge.</p>';
 $('#mfiles').innerHTML=C.files.map(f=>`<button class="btn btn-l" data-file="${f.id}">${f.type==='pdf'?'Karte als PDF öffnen':'Kartenseite ansehen'}: ${esc(f.name||'Karte')}</button>`).join('')}
 function renderReviews(){
-const r=C.rating||{};
-$('#gcard').innerHTML=`${G}${r.score?`<div class="big">${esc(r.score)} <span class="stars">★</span></div><p>Durchschnitt auf Google${r.count?`, ${esc(r.count)} Bewertungen`:''}.</p>`:``}<a class="btn btn-l" href="${GLINK}" target="_blank" rel="noopener">Bewertungen auf Google ansehen</a>`;
 $('#rlist').innerHTML=(C.reviews||[]).map((v,i)=>`<blockquote class="glass tilt reveal in s3d" data-s="${i%2?-1:1}"><div class="rtop"><span style="width:20px;display:block">${G}</span><span class="stars">${'★'.repeat(v.stars||5)}${'☆'.repeat(5-(v.stars||5))}</span></div><p>${esc(v.text)}</p><footer>${esc(v.name)}, Google${v.when?' · '+esc(v.when):''}</footer></blockquote>`).join('');
 measure()}
 const PH=[['hookah','Foto folgt'],['cocktail','Foto folgt'],['dice','Foto folgt'],['pizza','Foto folgt'],['cup','Foto folgt'],['hookah','Foto folgt']];
