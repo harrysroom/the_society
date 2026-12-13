@@ -193,6 +193,7 @@ html{scroll-behavior:auto}
 .float,.pill .dot{animation:none}
 }
 </style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
 <div id="bar"></div>
@@ -361,7 +362,7 @@ html{scroll-behavior:auto}
 <div class="ov" id="pinov" hidden><div class="pin glass"><h3>Admin-Bereich</h3><input id="pin" type="password" inputmode="numeric" autocomplete="off" placeholder="Passwort"><button class="btn btn-p" id="pinok">Öffnen</button><p class="note" id="pinerr"></p><button class="btn btn-l sm" id="pinx">Abbrechen</button></div></div>
 
 <div class="adm" id="adm" hidden><div class="in">
-<div style="display:flex;justify-content:space-between;align-items:center;gap:1rem"><h2 style="margin:0">Admin-Dashboard</h2><button class="btn btn-l sm" id="admx">Schließen</button></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:1rem"><h2 style="margin:0">Admin-Dashboard</h2><span class="note" id="sbstat"></span><button class="btn btn-l sm" id="admx">Schließen</button></div>
 <div class="atabs" id="atabs"></div>
 <div id="apanel"></div>
 </div></div>
@@ -406,7 +407,43 @@ const idb=()=>new Promise((res,rej)=>{const r=indexedDB.open('society',1);r.onup
 const idbGet=async k=>{const d=await idb();return new Promise((res,rej)=>{const q=d.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})};
 const idbSet=async(k,v)=>{const d=await idb();return new Promise((res,rej)=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=res;t.onerror=()=>rej(t.error)})};
 const idbDel=async k=>{const d=await idb();return new Promise((res,rej)=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').delete(k);t.oncomplete=res;t.onerror=()=>rej(t.error)})};
-const persist=()=>idbSet('content',C).catch(()=>toast('Speichern im Browser nicht möglich'));
+/* Supabase: Inhalte und Bilder live für alle Besucher speichern */
+const SB_URL='https://tdfwyqdrogvmoyhljolj.supabase.co',SB_KEY='sb_publishable_u3Ff5A-ujtej2_ffq84Qmg_GPay17E1';
+const sb=(window.supabase&&SB_URL.startsWith('https://'))?window.supabase.createClient(SB_URL,SB_KEY):null;
+let sbTimer=null,sbSaving=false,sbAgain=false;
+const sbStatus=m=>{const el=document.getElementById('sbstat');if(el)el.textContent=m};
+async function sbUpload(it,field,name){
+const raw=field?it[field]:it;
+const isData=typeof raw==='string'?raw.startsWith('data:'):!!(raw&&(raw.blob||(raw.src||'').startsWith('data:')));
+if(!isData)return;
+const pseudo=typeof raw==='string'?{src:raw}:raw;
+const mime=pseudo.blob?pseudo.blob.type:((pseudo.src.match(/^data:([^;]+)/)||[])[1]||'image/jpeg');
+const ext={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','video/mp4':'mp4','video/quicktime':'mov','video/webm':'webm','application/pdf':'pdf'}[mime]||'bin';
+const path=name+'.'+ext;
+const body=pseudo.blob?pseudo.blob:await (await fetch(pseudo.src)).blob();
+const {error}=await sb.storage.from('society-media').upload(path,body,{upsert:true,contentType:mime});
+if(error)throw error;
+const pub=sb.storage.from('society-media').getPublicUrl(path).data.publicUrl;
+if(field){it[field]=pub}else{it.src=pub;delete it.blob}}
+async function saveLive(){
+if(!sb)return;
+if(sbSaving){sbAgain=true;return}
+sbSaving=true;sbStatus('Speichert live …');
+try{
+if(typeof C.logo==='string'&&C.logo.startsWith('data:')){const o={src:C.logo};await sbUpload(o,null,'logo');C.logo=o.src}
+for(const m of C.menu)if(m.img)await sbUpload(m,'img','menu-'+m.id);
+for(const f of C.files)await sbUpload(f,null,'karte-'+f.id);
+for(const g of C.gallery)await sbUpload(g,null,'galerie-'+g.id);
+const data=JSON.parse(JSON.stringify(C,(k,v)=>k==='blob'?undefined:v));
+const {error}=await sb.from('society_content').upsert({id:'main',data,updated_at:new Date().toISOString()});
+if(error)throw error;
+await idbSet('content',C).catch(()=>{});
+sbStatus('Live gespeichert ✓ '+new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'}));
+renderAll();
+}catch(e){console.error(e);sbStatus('Live-Speichern fehlgeschlagen');toast('Live-Speichern fehlgeschlagen – Internet prüfen')}
+sbSaving=false;
+if(sbAgain){sbAgain=false;saveLive()}}
+const persist=()=>{idbSet('content',C).catch(()=>{});clearTimeout(sbTimer);sbTimer=setTimeout(saveLive,700)};
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,3200)}
 
 /* ---------- Anzeige ---------- */
@@ -535,7 +572,7 @@ requestAnimationFrame(frame)})();
 const fit=(file,max,mime)=>new Promise((res,rej)=>{const img=new Image(),u=URL.createObjectURL(file);img.onload=()=>{const s=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL(mime,.86))};img.onerror=()=>rej(new Error('Bild nicht lesbar'));img.src=u});
 const imgData=f=>fit(f,1400,'image/jpeg');
 let tab='menu';
-const TABS={logo:'Logo',menu:'Speisekarte',gallery:'Galerie',reviews:'Bewertungen',publish:'Live stellen'};
+const TABS={logo:'Logo',menu:'Speisekarte',gallery:'Galerie',reviews:'Bewertungen',publish:'Live speichern'};
 const cfgGet=()=>{let c={};try{c=JSON.parse(localStorage.getItem('slgh')||'{}')}catch(e){}
 if(!c.owner){const m=location.hostname.match(/^(.+)\.github\.io$/);if(m){c.owner=m[1];const p=location.pathname.split('/')[1];c.repo=p||(m[1]+'.github.io')}}
 c.branch=c.branch||'main';return c};
@@ -548,30 +585,11 @@ if(tab==='menu')P.innerHTML=`<div class="box"><h3>Neuer Eintrag</h3><div class="
 <h3 style="margin:1rem 0 .6rem">Einträge (${C.menu.length})</h3>${C.menu.map((m,i)=>`<div class="box"><div class="row"><div><label>Kategorie</label><input data-i="${i}" data-f="cat" value="${esc(m.cat)}"></div><div><label>Preis</label><input data-i="${i}" data-f="price" value="${esc(m.price)}"></div></div><label>Name</label><input data-i="${i}" data-f="name" value="${esc(m.name)}"><label>Beschreibung</label><textarea data-i="${i}" data-f="desc">${esc(m.desc)}</textarea><div style="display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin-top:.7rem">${m.img?`<img src="${esc(m.img)}" alt="" style="width:64px;height:48px;object-fit:cover;border-radius:8px">`:''}<label class="btn btn-l sm" style="margin:0;cursor:pointer">Bild wählen<input type="file" accept="image/*" data-act="menu-img" data-i="${i}" hidden></label>${m.img?`<button class="btn btn-l sm" data-act="menu-noimg" data-i="${i}">Bild entfernen</button>`:''}<button class="btn btn-l sm" data-act="menu-del" data-i="${i}">Eintrag löschen</button></div></div>`).join('')}`;
 if(tab==='gallery')P.innerHTML=`<div class="box"><label>Fotos und Videos hinzufügen (mehrere möglich)</label><input type="file" accept="image/*,video/*" multiple data-act="gal-add"><p class="note" style="margin-top:.6rem">Fotos werden automatisch verkleinert. Videos am besten als MP4 und unter 25 MB.</p></div><div class="thumbs">${C.gallery.map((g,i)=>`<div>${g.type==='video'?`<video src="${esc(mu(g))}#t=0.1" muted playsinline preload="metadata"></video>`:`<img src="${esc(mu(g))}" alt="">`}<button data-act="gal-del" data-i="${i}" aria-label="Löschen">✕</button></div>`).join('')}</div>`;
 if(tab==='reviews')P.innerHTML=`<div class="box"><h3>Google-Durchschnitt (optional)</h3><div class="row"><div><label>Sterne (z. B. 4,8)</label><input id="rs" value="${esc(C.rating.score)}"></div><div><label>Anzahl Bewertungen</label><input id="rc" value="${esc(C.rating.count)}"></div></div><p style="margin-top:.8rem"><button class="btn btn-p sm" data-act="rating">Speichern</button></p></div><div class="box"><h3>Echte Google-Bewertung hinzufügen</h3><label>Name</label><input id="vn"><label>Wann (z. B. vor 2 Monaten)</label><input id="vw"><label>Sterne</label><select id="vs"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select><label>Text</label><textarea id="vt"></textarea><p style="margin-top:.8rem"><button class="btn btn-p sm" data-act="rev-add">Hinzufügen</button></p></div>${C.reviews.map((v,i)=>`<div class="box"><b>${esc(v.name)}</b> <span class="stars">${'★'.repeat(v.stars)}</span><p class="note">${esc(v.text)}</p><button class="btn btn-l sm" data-act="rev-del" data-i="${i}">Löschen</button></div>`).join('')}`;
-if(tab==='publish'){const c=cfgGet();P.innerHTML=`<div class="box"><p class="note">Änderungen sind sofort in diesem Browser sichtbar. Damit alle Besucher sie sehen, werden sie hier direkt in dein GitHub-Repository geschrieben. Dafür brauchst du einmalig einen GitHub-Token mit Schreibrecht „Contents“ für dieses Repository.</p><div class="row"><div><label>GitHub-Benutzer</label><input id="go" value="${esc(c.owner||'')}"></div><div><label>Repository</label><input id="gr" value="${esc(c.repo||'')}"></div></div><div class="row"><div><label>Branch</label><input id="gb" value="${esc(c.branch)}"></div><div><label>Token</label><input id="gt" type="password" value="${esc(c.token||'')}" autocomplete="off"></div></div><p style="margin-top:.9rem;display:flex;gap:.6rem;flex-wrap:wrap"><button class="btn btn-p sm" data-act="publish">Jetzt live stellen</button><button class="btn btn-l sm" data-act="discard">Lokale Änderungen verwerfen</button></p><div id="log"></div></div>`}}
+if(tab==='publish'){P.innerHTML=`<div class="box"><p class="note">Alle Änderungen an Texten, Speisekarte, Bewertungen, Logo und Galerie werden automatisch live in der Supabase-Datenbank gespeichert und sind sofort für alle Besucher sichtbar. Bilder und Videos landen im Supabase-Speicher „society-media“. Ein GitHub-Token ist nicht mehr nötig.</p><p style="margin-top:.9rem;display:flex;gap:.6rem;flex-wrap:wrap"><button class="btn btn-p sm" data-act="publish">Jetzt live speichern</button><button class="btn btn-l sm" data-act="discard">Lokale Änderungen verwerfen</button></p><div id="log"></div></div>`}}
 const extOf=m=>({'image/jpeg':'jpg','image/png':'png','image/webp':'webp','video/mp4':'mp4','video/quicktime':'mov','video/webm':'webm','application/pdf':'pdf'}[m]||'bin');
 const b64=async it=>{if(it.blob)return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result.split(',')[1]);r.onerror=rej;r.readAsDataURL(it.blob)});return it.src.split(',')[1]};
 const mimeOf=it=>it.blob?it.blob.type:(it.src.match(/^data:([^;]+)/)||[])[1]||'image/jpeg';
-async function publish(){
-const log=m=>{$('#log').textContent+=m+'\n'};$('#log').textContent='';
-const c={owner:$('#go').value.trim(),repo:$('#gr').value.trim(),branch:$('#gb').value.trim()||'main',token:$('#gt').value.trim()};
-localStorage.setItem('slgh',JSON.stringify(c));
-if(!c.owner||!c.repo||!c.token){log('Bitte Benutzer, Repository und Token eintragen.');return}
-const api=(m,p,b)=>fetch(`https://api.github.com/repos/${c.owner}/${c.repo}/contents/${p}${m==='GET'?'?ref='+c.branch:''}`,{method:m,headers:{Authorization:'Bearer '+c.token,Accept:'application/vnd.github+json'},body:b?JSON.stringify(b):undefined});
-const put=async(p,content,msg)=>{let sha;const r=await api('GET',p);if(r.ok)sha=(await r.json()).sha;const r2=await api('PUT',p,{message:msg,content,branch:c.branch,sha});if(!r2.ok){let m='';try{m=(await r2.json()).message}catch(e){}throw new Error(`${p}: ${r2.status} ${m}`)}};
-try{
-const up=async(it,field,name)=>{const raw=field?it[field]:it;const isData=typeof raw==='string'?raw.startsWith('data:'):!!(raw.blob||(raw.src||'').startsWith('data:'));if(!isData)return;
-const pseudo=typeof raw==='string'?{src:raw}:raw;const path=`uploads/${name}.${extOf(mimeOf(pseudo))}`;log('Lade hoch: '+path);await put(path,await b64(pseudo),'Upload '+path);
-if(field){it[field]=path}else{it.src=path;delete it.blob}};
-if(typeof C.logo==='string'&&C.logo.startsWith('data:')){const p={src:C.logo};await up(p,null,'logo');C.logo=p.src}
-for(const m of C.menu)if(m.img)await up(m,'img','menu-'+m.id);
-for(const f of C.files)await up(f,null,'karte-'+f.id);
-for(const g of C.gallery)await up(g,null,'galerie-'+g.id);
-await persist();
-const json=JSON.stringify(C,(k,v)=>k==='blob'?undefined:v,2);
-log('Schreibe content.json');await put('content.json',btoa(unescape(encodeURIComponent(json))),'Inhalte aktualisiert');
-log('Fertig. Die Änderungen sind in ca. 1 bis 2 Minuten für alle sichtbar.');toast('Live gestellt')}
-catch(e){log('Fehler: '+e.message+'\nPrüfe Token, Repository-Name und Schreibrechte.')}}
+async function publish(){await saveLive();toast('Live gespeichert')}
 async function addFiles(files,kind){for(const f of files){try{
 if(kind==='gal'){if(f.type.startsWith('video/'))C.gallery.push({id:uid(),type:'video',blob:f});else C.gallery.push({id:uid(),type:'image',src:await imgData(f)})}
 else{if(f.type==='application/pdf')C.files.push({id:uid(),type:'pdf',name:f.name,blob:f});else C.files.push({id:uid(),type:'image',name:f.name,src:await imgData(f)})}
@@ -606,7 +624,8 @@ $('#pinok').onclick=tryPin;$('#pin').addEventListener('keydown',e=>{if(e.key==='
 /* ---------- Start ---------- */
 renderAll();measure();
 (async()=>{let base=null,loc=null;
-try{const r=await fetch('content.json?t='+Date.now());if(r.ok)base=await r.json()}catch(e){}
+if(sb){try{const {data,error}=await sb.from('society_content').select('data').eq('id','main').maybeSingle();if(!error&&data&&data.data)base=data.data}catch(e){}}
+if(!base){try{const r=await fetch('content.json?t='+Date.now());if(r.ok)base=await r.json()}catch(e){}}
 try{loc=await idbGet('content')}catch(e){}
 C=Object.assign(DEF(),base||{},loc||{});if(loc&&(loc.v||0)<2&&!(base&&base.reviews&&base.reviews.length))C.reviews=DEF().reviews;C.v=2;C.rating=C.rating||{score:'',count:''};
 renderAll();measure()})();
