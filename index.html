@@ -64,6 +64,7 @@ nav a:hover{color:var(--tx)}
 .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,22px);margin-top:2.4rem}
 .pil{padding:clamp(22px,2.6vw,30px);transform-style:preserve-3d;will-change:transform}
 .pil svg{width:84px;height:84px;filter:drop-shadow(0 10px 10px rgba(70,48,20,.3));margin-bottom:.6rem}
+.pil .cardimg{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:18px;display:block;margin-bottom:1rem;box-shadow:0 14px 28px rgba(70,48,20,.28)}
 .pil h3{font-size:1.4rem;margin-bottom:.4rem}
 .pil p{color:var(--mu)}
 
@@ -252,9 +253,9 @@ html{scroll-behavior:auto}
 <h2 class="reveal">Mehr als eine Shisha Lounge</h2>
 <p class="lead reveal" style="--d:.1s">Seit 2019 in Hochheim am Main.</p>
 <div class="pillars p3">
-<article class="pil glass tilt reveal s3d" data-s="1"><svg viewBox="0 0 120 120"><use href="#hookah"/></svg><h3>Geschmacksexplosionen</h3><p>Fruchtige, exotische und aromatische Shisha-Tabake für jeden Geschmack.</p></article>
-<article class="pil glass tilt reveal s3d" data-s="-1" style="--d:.1s"><svg viewBox="0 0 120 120"><use href="#dice"/></svg><h3>Geselligkeit</h3><p>Gemütliches Ambiente und freundlicher Service für unvergessliche Abende.</p></article>
-<article class="pil glass tilt reveal s3d" data-s="1" style="--d:.2s"><svg viewBox="0 0 120 120"><use href="#pizza"/></svg><h3>Kulinarische Vielfalt</h3><p>Köstliche Speisen und erfrischende Getränke für den perfekten Genuss.</p></article>
+<article class="pil glass tilt reveal s3d" data-s="1"><img class="cardimg" src="card-shisha.jpg" alt="Shisha in der Society Lounge" loading="lazy"><h3>Geschmacksexplosionen</h3><p>Fruchtige, exotische und aromatische Shisha-Tabake für jeden Geschmack.</p></article>
+<article class="pil glass tilt reveal s3d" data-s="-1" style="--d:.1s"><img class="cardimg" src="card-geselligkeit.jpg" alt="Freunde in der Society Lounge" loading="lazy"><h3>Geselligkeit</h3><p>Gemütliches Ambiente und freundlicher Service für unvergessliche Abende.</p></article>
+<article class="pil glass tilt reveal s3d" data-s="1" style="--d:.2s"><img class="cardimg" src="card-kulinarik.jpg" alt="Pizza und Drinks in der Society Lounge" loading="lazy"><h3>Kulinarische Vielfalt</h3><p>Köstliche Speisen und erfrischende Getränke für den perfekten Genuss.</p></article>
 </div>
 </div>
 </section>
