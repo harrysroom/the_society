@@ -423,7 +423,7 @@ if(!isData)return;
 const pseudo=typeof raw==='string'?{src:raw}:raw;
 const mime=pseudo.blob?pseudo.blob.type:((pseudo.src.match(/^data:([^;]+)/)||[])[1]||'image/jpeg');
 const ext={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','video/mp4':'mp4','video/quicktime':'mov','video/webm':'webm','application/pdf':'pdf'}[mime]||'bin';
-const path=name+'.'+ext;
+const path=name+'-'+Date.now()+'.'+ext;
 const body=pseudo.blob?pseudo.blob:await (await fetch(pseudo.src)).blob();
 const {error}=await sb.storage.from('society-media').upload(path,body,{upsert:true,contentType:mime});
 if(error)throw error;
@@ -629,7 +629,7 @@ renderAll();measure();
 if(sb){try{const {data,error}=await sb.from('society_content').select('data').eq('id','main').maybeSingle();if(!error&&data&&data.data)base=data.data}catch(e){}}
 if(!base){try{const r=await fetch('content.json?t='+Date.now());if(r.ok)base=await r.json()}catch(e){}}
 try{loc=await idbGet('content')}catch(e){}
-C=Object.assign(DEF(),base||{},loc||{});if(loc&&(loc.v||0)<2&&!(base&&base.reviews&&base.reviews.length))C.reviews=DEF().reviews;C.v=2;C.rating=C.rating||{score:'',count:''};contentLoaded=true;
+C=Object.assign(DEF(),loc||{},base||{});if(loc&&(loc.v||0)<2&&!(base&&base.reviews&&base.reviews.length))C.reviews=DEF().reviews;C.v=2;C.rating=C.rating||{score:'',count:''};contentLoaded=true;
 renderAll();measure()})();
 </script>
 </body>
