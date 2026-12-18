@@ -277,7 +277,7 @@ html{scroll-behavior:auto}
 
 <header>
 <div class="wrap nav">
-<a class="brand" href="#top" aria-label="The Society Lounge, nach oben"><img class="logoimg" src="logo.jpg" alt="Logo"><span>The Society Lounge</span></a>
+<a class="brand" href="#top" aria-label="The Society Lounge, nach oben"><img class="logoimg" src="logo-new.jpg" alt="Logo"><span>The Society Lounge</span></a>
 <nav aria-label="Hauptnavigation"><ul>
 <li><a href="#lounge">Lounge</a></li><li><a href="#galerie">Galerie</a></li><li><a href="#speisekarte">Speisekarte</a></li><li><a href="#events">Events</a></li><li><a href="#stimmen">Bewertungen</a></li><li><a href="#anfahrt">Anfahrt</a></li>
 </ul></nav>
@@ -436,7 +436,7 @@ const GLINK='https://share.google/vh1c2DsG13gkq5SqQ';
 const G='<svg viewBox="0 0 48 48" role="img" aria-label="Google"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
 
 /* ---------- Inhalte ---------- */
-const DEF=()=>({v:2,logo:'logo.jpg',rating:{score:'',count:''},reviews:[
+const DEF=()=>({v:2,logo:'logo-new.jpg',rating:{score:'',count:''},reviews:[
 {name:'Ismail Gündüz',stars:5,when:'vor 10 Monaten',text:'Die Society Lounge ist eine absolute Top-Adresse! Schon beim Betreten fühlt man …'},
 {name:'Oktay Aykut',stars:5,when:'vor 2 Monaten',text:'Selim und eltaf bester mann<3…'},
 {name:'Ya King',stars:5,when:'vor 3 Jahren',text:'Ich habe hier mein Geburtstag gefeiert. Wirklich top. Der Service 1a. Die Getränke haben sehr gut geschmeckt. Und auch Preis-Leistungsverhältnis einfach top…'},
@@ -505,7 +505,7 @@ const persist=()=>{idbSet('content',C).catch(()=>{});clearTimeout(sbTimer);sbTim
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,3200)}
 
 /* ---------- Anzeige ---------- */
-function renderLogo(){$$('.logoimg').forEach(i=>i.src=C.logo||'logo.jpg')}
+function renderLogo(){$$('.logoimg').forEach(i=>i.src='logo-new.jpg')}
 let curCat='';
 function renderMenu(){
 const cats=[...new Set(C.menu.map(m=>m.cat||'Weitere'))];
@@ -659,7 +659,7 @@ if(a==='menu-img'&&t.files[0]){C.menu[i].img=await imgData(t.files[0]);await per
 if(a==='file-add')addFiles([...t.files],'file');
 if(a==='gal-add')addFiles([...t.files],'gal')});
 $('#apanel').addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b||b.tagName==='INPUT')return;const a=b.dataset.act,i=+b.dataset.i;
-if(a==='logo-reset'){C.logo='logo.jpg';await persist();renderLogo();admRender()}
+if(a==='logo-reset'){C.logo='logo-new.jpg';await persist();renderLogo();admRender()}
 if(a==='menu-add'){const f=$('#ni').files[0];if($('#nz').value==='gallery'){if(!f)return toast('Bitte ein Bild oder Video wählen');await addFiles([f],'gal');toast('Zur Galerie hinzugefügt');return}const name=$('#nn').value.trim();if(!name)return toast('Bitte einen Namen eingeben');const cat=$('#nc').value==='__new'?($('#ncn').value.trim()||'Weitere'):$('#nc').value;const it={id:uid(),cat,name,desc:$('#nd').value.trim(),price:$('#np').value.trim(),img:''};if(f&&f.type.startsWith('image/'))it.img=await imgData(f);C.menu.push(it);persist();await saveLive();curCat=it.cat;renderMenu();admRender();toast('Eintrag hinzugefügt und live gespeichert')}
 if(a==='menu-del'){C.menu.splice(i,1);await persist();renderMenu();admRender()}
 if(a==='menu-noimg'){C.menu[i].img='';await persist();renderMenu();admRender()}
