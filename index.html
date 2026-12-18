@@ -706,5 +706,5 @@ function loop(t){var dt=Math.min(50,t-last)/16.7;last=t;if(!drag){vel*=Math.exp(
 el.addEventListener('pointerdown',function(e){drag=true;lx=e.clientX;vel=0;try{el.setPointerCapture(e.pointerId)}catch(_){}});
 el.addEventListener('pointermove',function(e){if(!drag)return;var dx=e.clientX-lx;lx=e.clientX;ang+=dx*0.18;vel=dx*0.18});
 function end(){drag=false}el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
-requestAnimationFrame(loop);})();</script></body>
+requestAnimationFrame(loop);setInterval(function(){if(!drag){ang+=0.12;draw()}},50);})();</script></body>
 </html>
